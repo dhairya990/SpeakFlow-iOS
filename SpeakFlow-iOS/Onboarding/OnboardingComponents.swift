@@ -206,7 +206,7 @@ struct OnboardingScreenLayout<Hero: View>: View {
             let horizontalPadding: CGFloat = 20
 
             let bottomBarHeight: CGFloat = 132
-            let headerHeight: CGFloat = 44
+            let headerHeight: CGFloat = 32
             let textBlockHeight: CGFloat = 120
             let verticalGaps: CGFloat = 40
 

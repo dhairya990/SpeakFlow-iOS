@@ -20,23 +20,8 @@ struct ContentView: View {
                 onSubscribe: { _ in hasSubscribed = true }
             )
         } else {
-            mainAppPlaceholder
+            HomeDashboardView()
         }
-    }
-
-    private var mainAppPlaceholder: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "waveform.circle.fill")
-                .font(.system(size: 56))
-                .foregroundStyle(AppColors.primary)
-            Text("Welcome to SpeakFlow")
-                .font(.title2.bold())
-            Text("Your main app experience goes here.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AppColors.pageBackground)
     }
 }
 

@@ -34,8 +34,8 @@ struct PremiumSubscriptionView: View {
                 }
 
                 closeButton
-                    .padding(.top, safeTop + 8)
-                    .padding(.trailing, 20)
+                    .padding(.top, safeTop + 32)
+                    .padding(.trailing, 24)
                     .zIndex(10)
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
