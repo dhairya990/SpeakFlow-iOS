@@ -18,7 +18,6 @@ struct PracticeDashboardView: View {
                 headerSection
                 welcomeSection
                 fluencyProgressCard
-                practicePlanCard
                 bentoGridSection
                 quickActionsSection
                 insightSection
@@ -177,98 +176,6 @@ struct PracticeDashboardView: View {
         }
     }
 
-    // MARK: - Practice Plan Card (Sky to Teal Gradient)
-
-    private var practicePlanCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack {
-                Text("TODAY'S PRACTICE PLAN")
-                    .font(.system(size: 11, weight: .bold))
-                    .tracking(1.0)
-                    .foregroundStyle(.white.opacity(0.9))
-
-                Spacer()
-
-                Text("12 Day Streak 🔥")
-                    .font(.system(size: 11, weight: .semibold))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(.white.opacity(0.2))
-                    .clipShape(Capsule())
-            }
-
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 8) {
-                    Text("15m session")
-                        .font(.system(size: 20, weight: .bold))
-                    Circle()
-                        .fill(.white.opacity(0.5))
-                        .frame(width: 5, height: 5)
-                    Text("Easy Onset")
-                        .font(.system(size: 16, weight: .medium))
-                }
-            }
-
-            // Progress Bar
-            VStack(spacing: 6) {
-                HStack {
-                    Text("Progress")
-                        .font(.system(size: 12, weight: .medium))
-                    Spacer()
-                    Text("0/15 mins")
-                        .font(.system(size: 12, weight: .semibold))
-                }
-                .foregroundStyle(.white.opacity(0.9))
-
-                GeometryReader { geometry in
-                    ZStack(alignment: .leading) {
-                        Capsule()
-                            .fill(Color.white.opacity(0.2))
-                            .frame(height: 10)
-
-                        Capsule()
-                            .fill(Color.white)
-                            .frame(width: geometry.size.width * practiceProgress, height: 10)
-                    }
-                }
-                .frame(height: 10)
-            }
-
-            // Streak Warning Banner
-            HStack(spacing: 12) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 18))
-                    .foregroundStyle(.white)
-
-                Text("You missed 2 days. Let's start with a gentle recovery warm-up.")
-                    .font(.system(size: 12, weight: .medium))
-                    .lineSpacing(2)
-            }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white.opacity(0.12))
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .stroke(Color.white.opacity(0.15), lineWidth: 0.5)
-            )
-        }
-        .foregroundStyle(.white)
-        .padding(24)
-        .frame(maxWidth: .infinity)
-        .background {
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [AppColors.primary, AppColors.secondary],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-                .shadow(color: AppColors.primary.opacity(0.15), radius: 16, y: 8)
-        }
-    }
-
     // MARK: - Bento Grid Section
 
     private var bentoGridSection: some View {
@@ -296,15 +203,16 @@ struct PracticeDashboardView: View {
                     }
 
                     // Progress Bar
-                    ZStack(alignment: .leading) {
-                        Capsule()
-                            .fill(AppColors.surfaceContainerHigh)
-                            .frame(height: 8)
-
-                        Capsule()
-                            .fill(AppColors.primary)
-                            .frame(width: 80, height: 80) // dummy frame to get scale
-                            .frame(maxWidth: .infinity * 0.72, maxHeight: 8) // 72% filled
+                    GeometryReader { geometry in
+                        ZStack(alignment: .leading) {
+                            Capsule()
+                                .fill(AppColors.surfaceContainerHigh)
+                                .frame(height: 8)
+                            
+                            Capsule()
+                                .fill(AppColors.primary)
+                                .frame(width: geometry.size.width * 0.72, height: 8) // 72% filled
+                        }
                     }
                     .frame(height: 8)
                 }
