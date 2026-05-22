@@ -9,6 +9,7 @@ import SwiftUI
 
 enum HomeTab: String, CaseIterable {
     case practice = "Practice"
+    case exercise = "Exercise"
     case insights = "Insights"
     case library = "Library"
 }
@@ -28,6 +29,8 @@ struct HomeDashboardView: View {
                 switch selectedTab {
                 case .practice:
                     PracticeDashboardView()
+                case .exercise:
+                    PracticeExercisesView()
                 case .insights:
                     ProgressInsightsView()
                 case .library:
@@ -96,6 +99,8 @@ struct HomeDashboardView: View {
         switch tab {
         case .practice:
             return isSelected ? "mic.fill" : "mic"
+        case .exercise:
+            return isSelected ? "play.circle.fill" : "play.circle"
         case .insights:
             return isSelected ? "chart.bar.xaxis" : "chart.bar"
         case .library:
