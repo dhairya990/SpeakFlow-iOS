@@ -34,41 +34,39 @@ struct OnboardingAICoachingPage: View {
         return ZStack {
             ExpandingPulseRings(size: ringSize)
 
-            Circle()
-                .fill(.white.opacity(0.7))
-                .background(.ultraThinMaterial)
+            Image("OnboardingAIAvatar")
+                .resizable()
+                .scaledToFill()
                 .frame(width: avatarSize, height: avatarSize)
+                .clipShape(Circle())
                 .overlay {
-                    Image("OnboardingAIAvatar")
-                        .resizable()
-                        .scaledToFill()
-                        .clipShape(Circle())
-                        .opacity(0.9)
-                }
-                .overlay(
                     Circle()
-                        .stroke(Color.white.opacity(0.5), lineWidth: 0.5)
-                )
-                .shadow(color: .black.opacity(0.12), radius: 16, y: 8)
-                .overlay(
+                        .stroke(Color.white.opacity(0.45), lineWidth: 0.5)
+                }
+                .overlay {
                     LinearGradient(
                         colors: [AppColors.primary.opacity(0.10), .clear],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
                     .clipShape(Circle())
-                )
+                }
+                .shadow(color: .black.opacity(0.12), radius: 14, y: 6)
 
             Image(systemName: "mic.fill")
-                .font(.system(size: size * 0.08, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: size * 0.2, height: size * 0.2)
-                .background(AppColors.primary, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .font(.system(size: size * 0.06, weight: .semibold))
+                .foregroundStyle(AppColors.primary)
+                .frame(width: size * 0.15, height: size * 0.15)
+                .background(
+                    Color.white ,
+                    in: Circle()
+                )
                 .shadow(color: AppColors.primary.opacity(0.3), radius: 8, y: 4)
-                .rotationEffect(.degrees(12))
-                .offset(x: avatarSize * 0.45, y: avatarSize * 0.45)
+//                .rotationEffect(.degrees(12))
+                .offset(x: avatarSize * 0.55, y: avatarSize * 0.55)
         }
         .frame(width: size, height: size)
+        .background(Color.clear)
     }
 }
 
