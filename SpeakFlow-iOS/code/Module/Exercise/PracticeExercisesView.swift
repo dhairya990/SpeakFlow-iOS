@@ -16,8 +16,8 @@ struct PracticeExercisesView: View {
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 24) {
                     
-                    // Empty space for top app bar
-                    Color.clear.frame(height: 70)
+                    // Empty space for top safe area
+                    Color.clear.frame(height: 20)
                     
                     headerSection
                     
@@ -29,70 +29,13 @@ struct PracticeExercisesView: View {
                     
                     motivationQuote
                     
-                    // Extra space at bottom to clear the fixed CTA and tab bar
-                    Color.clear.frame(height: 180)
+                    // Extra space at bottom to clear the fixed tab bar
+                    Color.clear.frame(height: 120)
                 }
                 .padding(.horizontal, 20)
-            }
-            
-            // Top App Bar
-            topAppBar
-            
-            // Floating CTA Button
-            VStack {
-                Spacer()
-                continuePracticeButton
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 100) // Clear the bottom tab bar
+                .padding(.top, 16)
             }
         }
-    }
-    
-    // MARK: - Top App Bar
-    
-    private var topAppBar: some View {
-        HStack(spacing: 12) {
-            // Profile Icon
-            AsyncImage(url: URL(string: "https://lh3.googleusercontent.com/aida-public/AB6AXuAdmoxNsFP-GyUN-q4JmhIkULey3OvuP_jqsWyCZ2kocO4Zh0bAA3nxmhbyNY_krKq2mWEN_nnBvqM4Slqo79eObY4HWXo4KVSflWd5zToZ-Cf65Zl1S_rRc_TTwLuFuUhUK83o0Bzgv2mWlHuKotalMHnou-igf-lM9pFerNCPXGMQVULITLKm1I0iOc1-mbDv6e4GKhx30q776cPcoDjUh7FddxxFTKFE1HQ1smtuv6HaDOjJCoozAVNl94NpqmN2cgzb_yqfj3Qa")) { phase in
-                if let image = phase.image {
-                    image
-                        .resizable()
-                        .scaledToFill()
-                } else {
-                    Color.white
-                }
-            }
-            .frame(width: 32, height: 32)
-            .clipShape(Circle())
-            .overlay(Circle().stroke(AppColors.primary.opacity(0.1), lineWidth: 1))
-            .background(Circle().fill(AppColors.primaryContainer.opacity(0.2)))
-            
-            Text("StutterEase")
-                .font(.system(size: 22, weight: .semibold))
-                .foregroundStyle(AppColors.primary)
-                .tracking(-0.5)
-            
-            Spacer()
-            
-            NavigationLink(destination: ProfileSettingsView()) {
-                Image(systemName: "gearshape")
-                    .font(.system(size: 20))
-                    .foregroundStyle(AppColors.onSurfaceVariant)
-            }
-        }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 16)
-        .background {
-            Color.white.opacity(0.7)
-                .background(.ultraThinMaterial)
-                .ignoresSafeArea(edges: .top)
-        }
-        .overlay(
-            VStack {
-                Spacer()
-                Divider().opacity(0.2)
-            }
-        )
     }
     
     // MARK: - Header Section
@@ -221,6 +164,8 @@ struct PracticeExercisesView: View {
                     VStack(spacing: 0) {
                         Text("50%")
                             .font(.system(size: 34, weight: .bold))
+                            .minimumScaleFactor(0.5)
+                            .lineLimit(1)
                             .foregroundStyle(AppColors.primary)
                         Text("Today")
                             .font(.system(size: 11, weight: .semibold))
@@ -240,48 +185,43 @@ struct PracticeExercisesView: View {
             }
             
             // AI Recommendation
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 4) {
                     Image(systemName: "sparkles")
-                        .font(.system(size: 16))
+                        .font(.system(size: 14))
                     Text("AI COACH")
                         .font(.system(size: 11, weight: .bold))
                         .tracking(0.5)
                 }
                 .foregroundStyle(AppColors.secondary)
-                .padding(.bottom, 8)
                 
-                Text("Try a ")
-                    .font(.system(size: 13))
-                    .foregroundStyle(AppColors.onSurface) +
-                Text("5-min Breathing Warm-up")
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(AppColors.onSurface) +
-                Text(" before your first session to relax.")
+                Text("Try a **5-min Breathing Warm-up** before your first session to relax.")
                     .font(.system(size: 13))
                     .foregroundStyle(AppColors.onSurface)
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
                 
-                Spacer()
-                
-                ZStack {
-                    Circle()
-                        .fill(AppColors.secondaryContainer.opacity(0.3))
-                        .frame(width: 32, height: 32)
-                    
-                    Image(systemName: "play.fill")
-                        .font(.system(size: 14))
-                        .foregroundStyle(AppColors.secondary)
-                        .offset(x: 1)
+                HStack {
+                    Spacer()
+                    ZStack {
+                        Circle()
+                            .fill(AppColors.secondaryContainer.opacity(0.3))
+                            .frame(width: 32, height: 32)
+                        
+                        Image(systemName: "play.fill")
+                            .font(.system(size: 14))
+                            .foregroundStyle(AppColors.secondary)
+                            .offset(x: 1)
+                    }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .aspectRatio(1, contentMode: .fill)
             .padding(20)
             .background {
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(Color.white.opacity(0.7))
-                    .background(.ultraThinMaterial)
-                    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color.white.opacity(0.5), lineWidth: 0.5))
+                    .fill(Color(hex: 0xFAF9FE))
+                    .shadow(color: .black.opacity(0.04), radius: 12, x: 6, y: 6)
+                    .shadow(color: .white.opacity(0.8), radius: 12, x: -6, y: -6)
             }
         }
     }
@@ -357,6 +297,8 @@ struct PracticeExercisesView: View {
                 Text(title)
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(AppColors.onSurface)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(nil)
                 
                 HStack(spacing: 8) {
                     Text(duration)
@@ -434,30 +376,6 @@ struct PracticeExercisesView: View {
             .multilineTextAlignment(.center)
             .padding(.horizontal, 32)
             .padding(.vertical, 24)
-    }
-    
-    // MARK: - Continue Practice Button
-    
-    private var continuePracticeButton: some View {
-        Button {
-            // Action
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "play.fill")
-                    .font(.system(size: 18))
-                Text("Continue Practice")
-                    .font(.system(size: 18, weight: .semibold))
-            }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .frame(height: 64)
-            .background {
-                LinearGradient(colors: [AppColors.primary, AppColors.tertiary], startPoint: .leading, endPoint: .trailing)
-                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                    .shadow(color: AppColors.primary.opacity(0.3), radius: 12, x: 0, y: 6)
-            }
-        }
-        .buttonStyle(ExerciseCardStyle())
     }
 }
 
