@@ -76,6 +76,19 @@ enum AppColors {
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
+
+    static let premiumGradient = LinearGradient(
+        colors: [primary, tertiary],
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
+    )
+
+    static let premiumPageBackground = RadialGradient(
+        colors: [Color(hex: 0xF0F7FF), Color.white, Color(hex: 0xF9F5FF)],
+        center: .topLeading,
+        startRadius: 0,
+        endRadius: 500
+    )
 }
 
 // MARK: - Hex initializer

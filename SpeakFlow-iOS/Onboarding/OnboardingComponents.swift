@@ -68,6 +68,8 @@ struct BallBounceModifier: ViewModifier {
     var distance: CGFloat
     var fallDuration: Double
     var riseDuration: Double
+    /// Pause at the top of each arc before the next drop (debounce between bounces).
+    var restDuration: Double = 0
 
     @State private var offsetY: CGFloat = 0
     @State private var isActive = false
@@ -94,7 +96,7 @@ struct BallBounceModifier: ViewModifier {
             withAnimation(.easeOut(duration: riseDuration)) {
                 offsetY = 0
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + riseDuration) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + riseDuration + restDuration) {
                 runCycle()
             }
         }
@@ -103,8 +105,20 @@ struct BallBounceModifier: ViewModifier {
 
 extension View {
     /// Positive `distance` moves view downward on impact; falls fast, rises slow.
-    func ballBounce(distance: CGFloat = 12, fallDuration: Double = 0.22, riseDuration: Double = 0.55) -> some View {
-        modifier(BallBounceModifier(distance: distance, fallDuration: fallDuration, riseDuration: riseDuration))
+    func ballBounce(
+        distance: CGFloat = 12,
+        fallDuration: Double = 0.22,
+        riseDuration: Double = 0.55,
+        restDuration: Double = 0
+    ) -> some View {
+        modifier(
+            BallBounceModifier(
+                distance: distance,
+                fallDuration: fallDuration,
+                riseDuration: riseDuration,
+                restDuration: restDuration
+            )
+        )
     }
 }
 
