@@ -12,6 +12,7 @@ struct SpeakFlow_iOSApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .background(AppColors.background)
         }
     }
 }

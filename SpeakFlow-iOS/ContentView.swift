@@ -8,8 +8,32 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var hasCompletedOnboarding = false
+
     var body: some View {
-        
+        if hasCompletedOnboarding {
+            mainAppPlaceholder
+        } else {
+            OnboardingView(onComplete: { hasCompletedOnboarding = true })
+        }
+    }
+
+    private var mainAppPlaceholder: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "waveform.circle.fill")
+                .font(.system(size: 56))
+                .foregroundStyle(AppColors.primary)
+            Text("Welcome to SpeakFlow")
+                .font(.title2.bold())
+            Text("Your main app experience goes here.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(AppColors.pageBackground)
     }
 }
 
+#Preview {
+    ContentView()
+}
