@@ -17,8 +17,9 @@ struct HomeDashboardView: View {
     @State private var selectedTab: HomeTab = .practice
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            // Screen Background
+        NavigationStack {
+            ZStack(alignment: .bottom) {
+                // Screen Background
             AppColors.pageBackground
                 .ignoresSafeArea()
 
@@ -34,12 +35,12 @@ struct HomeDashboardView: View {
                         .font(.title2.bold())
                         .foregroundStyle(AppColors.onSurfaceVariant)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-    
                 }
             }
 
             // Floating Custom Bottom Tab Bar
             customBottomTabBar
+        }
         }
     }
 
@@ -99,7 +100,6 @@ struct HomeDashboardView: View {
             return isSelected ? "chart.bar.xaxis" : "chart.bar"
         case .library:
             return isSelected ? "book.closed.fill" : "book.closed"
-       
         }
     }
 }

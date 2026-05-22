@@ -67,9 +67,7 @@ struct PracticeDashboardView: View {
 
             Spacer()
 
-            Button {
-                // Settings Action
-            } label: {
+            NavigationLink(destination: ProfileSettingsView()) {
                 Image(systemName: "gearshape")
                     .font(.system(size: 22))
                     .foregroundStyle(AppColors.onSurfaceVariant)
