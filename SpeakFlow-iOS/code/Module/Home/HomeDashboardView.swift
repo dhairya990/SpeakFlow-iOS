@@ -16,34 +16,41 @@ enum HomeTab: String, CaseIterable {
 
 struct HomeDashboardView: View {
     @State private var selectedTab: HomeTab = .practice
+    @State private var showGuidedBreathing = false
 
     var body: some View {
-        NavigationStack {
-            ZStack(alignment: .bottom) {
-                // Screen Background
-            AppColors.pageBackground
-                .ignoresSafeArea()
+        if #available(iOS 16.0, *) {
+            NavigationStack {
+                ZStack(alignment: .bottom) {
+                    AppColors.pageBackground
+                        .ignoresSafeArea()
 
-            // Main Content Area
-            Group {
-                switch selectedTab {
-                case .practice:
-                    PracticeDashboardView()
-                case .exercise:
-                    PracticeExercisesView()
-                case .insights:
-                    ProgressInsightsView()
-                case .library:
-                    Text("Library")
-                        .font(.title2.bold())
-                        .foregroundStyle(AppColors.onSurfaceVariant)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    Group {
+                        switch selectedTab {
+                        case .practice:
+                            PracticeDashboardView(showGuidedBreathing: $showGuidedBreathing)
+                        case .exercise:
+                            PracticeExercisesView()
+                        case .insights:
+                            ProgressInsightsView()
+                        case .library:
+                            TechniqueLibraryView()
+                        }
+                    }
+
+                    if !showGuidedBreathing {
+                        customBottomTabBar
+                    }
+
+                    if showGuidedBreathing {
+                        GuidedBreathingOverlay(isPresented: $showGuidedBreathing)
+                            .zIndex(10)
+                            .transition(.opacity)
+                    }
                 }
             }
-
-            // Floating Custom Bottom Tab Bar
-            customBottomTabBar
-        }
+        } else {
+            // Fallback on earlier versions
         }
     }
 
