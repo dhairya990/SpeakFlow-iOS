@@ -46,6 +46,7 @@ struct BreathingSessionView: View {
     let duration: BreathingDuration
 
     @Environment(\.dismiss) private var dismiss
+    @State private var audioEngine = BreathingAudioEngine()
 
     @State private var audioEnabled = true
     @State private var elapsedSeconds = 0
@@ -96,12 +97,19 @@ struct BreathingSessionView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.white)
         .onAppear {
+            audioEngine.prepareSession()
             startPulseRingAnimation()
             startSessionTimer()
             startBreathingCycle()
         }
+        .onChange(of: audioEnabled) { enabled in
+            if !enabled {
+                audioEngine.stop()
+            }
+        }
         .onDisappear {
             sessionRunning = false
+            audioEngine.tearDown()
         }
     }
 
@@ -132,17 +140,16 @@ struct BreathingSessionView: View {
         HStack(spacing: 12) {
             GlassCapsule {
                 HStack(spacing: 8) {
-                    Image(systemName: "waveform")
+                    Image(systemName: audioEnabled ? "waveform" : "speaker.slash")
                         .font(.system(size: 18))
-                        .foregroundStyle(AppColors.secondary)
-                    Text("Audio Active")
+                        .foregroundStyle(audioEnabled ? AppColors.secondary : AppColors.outline)
+                    Text(audioEnabled ? "Audio Active" : "Audio Muted")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AppColors.onSurfaceVariant)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
             }
-            .opacity(audioEnabled ? 1 : 0.5)
 
             Spacer(minLength: 0)
 
@@ -263,6 +270,7 @@ struct BreathingSessionView: View {
 
             Button {
                 sessionRunning = false
+                audioEngine.stop()
                 dismiss()
             } label: {
                 HStack(spacing: 12) {
@@ -347,6 +355,20 @@ struct BreathingSessionView: View {
                 orbScale = targetScale
             }
         }
+
+        playPhaseAudio(phase)
+    }
+
+    private func playPhaseAudio(_ phase: BreathingPhase) {
+        let audioPhase: BreathingAudioPhase
+        switch phase {
+        case .inhale: audioPhase = .inhale
+        case .hold: audioPhase = .hold
+        case .exhale: audioPhase = .exhale
+        case .rest: audioPhase = .rest
+        }
+
+        audioEngine.play(phase: audioPhase, duration: phase.duration, enabled: audioEnabled)
     }
 }
 

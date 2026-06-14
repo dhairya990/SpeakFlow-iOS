@@ -47,7 +47,7 @@ struct GuidedBreathingView: View {
     @State private var showSession = false
     @State private var orbScale: CGFloat = 1.0
     @State private var orbOpacity: Double = 0.8
-    @State private var orbBlur: CGFloat = 40
+    @State private var orbBlur: CGFloat = 30
 
     var body: some View {
         breathingSheet
@@ -200,7 +200,7 @@ struct GuidedBreathingView: View {
         withAnimation(.easeInOut(duration: 4).repeatForever(autoreverses: true)) {
             orbScale = 1.12
             orbOpacity = 0.5
-            orbBlur = 50
+            orbBlur = 30
         }
     }
 }
