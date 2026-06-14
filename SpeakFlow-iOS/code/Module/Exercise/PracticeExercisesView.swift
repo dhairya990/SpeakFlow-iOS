@@ -29,8 +29,7 @@ struct PracticeExercisesView: View {
                     
                     motivationQuote
                     
-                    // Extra space at bottom to clear the fixed tab bar
-                    Color.clear.frame(height: 120)
+                    Color.clear.frame(height: 16)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)

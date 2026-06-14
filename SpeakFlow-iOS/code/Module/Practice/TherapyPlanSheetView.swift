@@ -414,9 +414,8 @@ struct TherapyPlanOverlay: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .bottom) {
-                Rectangle()
-                    .fill(.thinMaterial)
-                    .overlay(Color.black.opacity(0.05 * backdropOpacity))
+                Color.black.opacity(0.04 * backdropOpacity)
+                    .background(.ultraThinMaterial.opacity(0.35 * backdropOpacity))
                     .ignoresSafeArea()
                     .onTapGesture { dismissSheet() }
 

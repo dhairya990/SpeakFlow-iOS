@@ -25,7 +25,7 @@ struct PracticeDashboardView: View {
                 quickActionsSection
                 insightSection
 
-                Color.clear.frame(height: 100)
+                Color.clear.frame(height: 16)
             }
             .padding(.horizontal, 20)
             .padding(.top, 16)

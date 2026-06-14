@@ -8,7 +8,7 @@
 import SwiftUI
 
 enum HomeTab: String, CaseIterable {
-    case practice = "Practice"
+    case practice = "Home"
     case exercise = "Exercise"
     case insights = "Insights"
     case library = "Library"
@@ -26,29 +26,16 @@ struct HomeDashboardView: View {
     var body: some View {
         if #available(iOS 16.0, *) {
             NavigationStack {
-                ZStack(alignment: .bottom) {
+                ZStack {
                     AppColors.pageBackground
                         .ignoresSafeArea()
 
-                    Group {
-                        switch selectedTab {
-                        case .practice:
-                            PracticeDashboardView(
-                                showGuidedBreathing: $showGuidedBreathing,
-                                showTherapyPlan: $showTherapyPlan
-                            )
-                        case .exercise:
-                            PracticeExercisesView()
-                        case .insights:
-                            ProgressInsightsView()
-                        case .library:
-                            TechniqueLibraryView()
+                    tabContent
+                        .safeAreaInset(edge: .bottom, spacing: 0) {
+                            if !isOverlayPresented {
+                                customBottomTabBar
+                            }
                         }
-                    }
-
-                    if !isOverlayPresented {
-                        customBottomTabBar
-                    }
 
                     if showGuidedBreathing {
                         GuidedBreathingOverlay(isPresented: $showGuidedBreathing)
@@ -68,65 +55,135 @@ struct HomeDashboardView: View {
         }
     }
 
-    // MARK: - Floating Custom Tab Bar
-
-    private var customBottomTabBar: some View {
-        HStack(spacing: 8) {
-            ForEach(HomeTab.allCases, id: \.self) { tab in
-                let isSelected = selectedTab == tab
-                Button {
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-                        selectedTab = tab
-                    }
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: iconForTab(tab, isSelected: isSelected))
-                            .font(.system(size: 20, weight: isSelected ? .bold : .medium))
-
-                        if isSelected {
-                            Text(tab.rawValue)
-                                .font(.system(size: 12, weight: .bold))
-                        }
-                    }
-                    .padding(.vertical, 10)
-                    .padding(.horizontal, isSelected ? 16 : 12)
-                    .foregroundStyle(isSelected ? .white : AppColors.onSurfaceVariant)
-                    .background {
-                        if isSelected {
-                            Capsule()
-                                .fill(AppColors.primary)
-                                .shadow(color: AppColors.primary.opacity(0.25), radius: 6, y: 3)
-                        }
-                    }
-                }
-            }
+    @ViewBuilder
+    private var tabContent: some View {
+        switch selectedTab {
+        case .practice:
+            PracticeDashboardView(
+                showGuidedBreathing: $showGuidedBreathing,
+                showTherapyPlan: $showTherapyPlan
+            )
+        case .exercise:
+            PracticeExercisesView()
+        case .insights:
+            ProgressInsightsView()
+        case .library:
+            TechniqueLibraryView()
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background {
-            Capsule()
-                .fill(Color.white.opacity(0.7))
-                .background(.ultraThinMaterial, in: Capsule())
-                .shadow(color: .black.opacity(0.06), radius: 10, y: -4)
-                .overlay(
-                    Capsule()
-                        .stroke(Color.white.opacity(0.6), lineWidth: 0.5)
-                )
-        }
-        .padding(.bottom, 24) // offset from safe area bottom for standard floating style
     }
 
-    private func iconForTab(_ tab: HomeTab, isSelected: Bool) -> String {
-        switch tab {
-        case .practice:
-            return isSelected ? "mic.fill" : "mic"
-        case .exercise:
-            return isSelected ? "play.circle.fill" : "play.circle"
-        case .insights:
-            return isSelected ? "chart.bar.xaxis" : "chart.bar"
-        case .library:
-            return isSelected ? "book.closed.fill" : "book.closed"
+    // MARK: - Bottom Tab Bar
+
+    private var customBottomTabBar: some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .bottom, spacing: 0) {
+                tabItem(
+                    tab: .practice,
+                    title: "Home",
+                    icon: "house",
+                    filledIcon: "house.fill"
+                )
+
+                tabItem(
+                    tab: .exercise,
+                    title: "Exercise",
+                    icon: "dumbbell.fill",
+                    filledIcon: "dumbbell.fill"
+                )
+
+                centerMicButton
+
+                tabItem(
+                    tab: .insights,
+                    title: "Insights",
+                    icon: "chart.bar",
+                    filledIcon: "chart.bar.fill"
+                )
+
+                tabItem(
+                    tab: .library,
+                    title: "Library",
+                    icon: "book",
+                    filledIcon: "book.fill"
+                )
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 10)
+            .padding(.bottom, 8)
         }
+        .background {
+            Rectangle()
+                .fill(AppColors.surface.opacity(0.80))
+                .background(.ultraThinMaterial)
+                .overlay(alignment: .top) {
+                    Rectangle()
+                        .fill(Color.white.opacity(0.20))
+                        .frame(height: 0.5)
+                }
+                .shadow(color: .black.opacity(0.04), radius: 15, y: -8)
+                .ignoresSafeArea(edges: .bottom)
+        }
+    }
+
+    private func tabItem(
+        tab: HomeTab,
+        title: String,
+        icon: String,
+        filledIcon: String
+    ) -> some View {
+        let isSelected = selectedTab == tab
+
+        return Button {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                selectedTab = tab
+            }
+        } label: {
+            VStack(spacing: 4) {
+                Image(systemName: isSelected ? filledIcon : icon)
+                    .font(.system(size: 24, weight: isSelected ? .semibold : .regular))
+
+                Text(title)
+                    .font(.system(size: 11, weight: isSelected ? .bold : .medium))
+            }
+            .foregroundStyle(isSelected ? AppColors.primary : AppColors.onSurfaceVariant)
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(TabBarPressStyle())
+    }
+
+    private var centerMicButton: some View {
+        Button {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                selectedTab = .practice
+            }
+        } label: {
+            Image(systemName: "mic.fill")
+                .font(.system(size: 28, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 64, height: 64)
+                .background(
+                    LinearGradient(
+                        colors: [AppColors.tertiary, AppColors.primary],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    in: Circle()
+                )
+                .shadow(color: AppColors.tertiary.opacity(0.30), radius: 10, y: 8)
+        }
+        .buttonStyle(TabBarPressStyle())
+        .offset(y: -24)
+        .frame(width: 72)
+    }
+}
+
+// MARK: - Press style
+
+private struct TabBarPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.92 : 1)
+            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
     }
 }
 
