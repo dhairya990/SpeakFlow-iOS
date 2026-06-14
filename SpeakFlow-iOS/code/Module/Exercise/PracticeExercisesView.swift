@@ -43,10 +43,14 @@ struct PracticeExercisesView: View {
     private var headerSection: some View {
         HStack(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("OCTOBER 2023")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(AppColors.onSurfaceVariant)
-                    .tracking(1.0)
+                if #available(iOS 16.0, *) {
+                    Text("OCTOBER 2023")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(AppColors.onSurfaceVariant)
+                        .tracking(1.0)
+                } else {
+                    // Fallback on earlier versions
+                }
                 
                 Text("Daily Practice")
                     .font(.system(size: 28, weight: .bold))
@@ -369,13 +373,17 @@ struct PracticeExercisesView: View {
     // MARK: - Motivation Quote
     
     private var motivationQuote: some View {
-        Text("\"Progress is a marathon, not a sprint. You're doing great.\"")
-            .font(.system(size: 15))
-            .foregroundStyle(AppColors.onSurfaceVariant)
-            .italic()
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 32)
-            .padding(.vertical, 24)
+        if #available(iOS 16.0, *) {
+           return Text("\"Progress is a marathon, not a sprint. You're doing great.\"")
+                .font(.system(size: 15))
+                .foregroundStyle(AppColors.onSurfaceVariant)
+                .italic()
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 32)
+                .padding(.vertical, 24)
+        } else {
+            // Fallback on earlier versions
+        }
     }
 }
 

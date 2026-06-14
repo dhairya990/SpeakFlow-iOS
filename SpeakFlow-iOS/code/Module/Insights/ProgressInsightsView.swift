@@ -203,10 +203,14 @@ struct ProgressInsightsView: View {
                 
                 Spacer()
                 
-                Text("LAST 7 DAYS")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(AppColors.primary)
-                    .tracking(0.5)
+                if #available(iOS 16.0, *) {
+                    Text("LAST 7 DAYS")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(AppColors.primary)
+                        .tracking(0.5)
+                } else {
+                    // Fallback on earlier versions
+                }
             }
             
             VStack(spacing: 16) {

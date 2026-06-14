@@ -22,6 +22,13 @@ enum AppColors {
     static let tertiaryContainer = Color(hex: 0xA649D5)
     static let onTertiary = Color(hex: 0xFFFFFF)
 
+    static let primaryFixed = Color(hex: 0xD8E2FF)
+    static let onPrimaryFixed = Color(hex: 0x001A41)
+    static let secondaryFixed = Color(hex: 0xA5EEFF)
+    static let onSecondaryFixed = Color(hex: 0x001F25)
+    static let tertiaryFixed = Color(hex: 0xF6D9FF)
+    static let onTertiaryFixedVariant = Color(hex: 0x7201A2)
+
     // MARK: - Surfaces
 
     static let background = Color(hex: 0xFAF9FE)
@@ -89,6 +96,9 @@ enum AppColors {
         startRadius: 0,
         endRadius: 500
     )
+
+    /// Technique Library screen background (#F2F4F7)
+    static let libraryBackground = Color(hex: 0xF2F4F7)
 }
 
 // MARK: - Hex initializer

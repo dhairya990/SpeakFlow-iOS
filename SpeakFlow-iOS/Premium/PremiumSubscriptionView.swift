@@ -243,15 +243,19 @@ struct PremiumSubscriptionView: View {
         .padding(.top, 16)
         .padding(.bottom, safeBottom + 12)
         .background {
-            UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32)
-                .fill(.white.opacity(0.8))
-                .background(.ultraThinMaterial, in: UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32))
-                .overlay(
-                    UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32)
-                        .stroke(Color.white.opacity(0.8), lineWidth: 0.5)
-                )
-                .shadow(color: .black.opacity(0.05), radius: 20, y: -10)
-                .ignoresSafeArea(edges: .bottom)
+            if #available(iOS 16.0, *) {
+                UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32)
+                    .fill(.white.opacity(0.8))
+                    .background(.ultraThinMaterial, in: UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32))
+                    .overlay(
+                        UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32)
+                            .stroke(Color.white.opacity(0.8), lineWidth: 0.5)
+                    )
+                    .shadow(color: .black.opacity(0.05), radius: 20, y: -10)
+                    .ignoresSafeArea(edges: .bottom)
+            } else {
+                // Fallback on earlier versions
+            }
         }
     }
 
