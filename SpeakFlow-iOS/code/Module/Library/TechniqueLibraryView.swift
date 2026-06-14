@@ -147,7 +147,7 @@ struct TechniqueLibraryView: View {
             .padding(.bottom, 16)
         }
         .background {
-            AppColors.libraryBackground
+            AppColors.pageBackground
                 .ignoresSafeArea()
         }
     }

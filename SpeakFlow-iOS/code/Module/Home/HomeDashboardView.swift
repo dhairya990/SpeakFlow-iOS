@@ -19,6 +19,7 @@ struct HomeDashboardView: View {
     @State private var showGuidedBreathing = false
     @State private var showTherapyPlan = false
     @State private var showAISession = false
+    @Namespace private var tabNamespace
 
     private var isOverlayPresented: Bool {
         showGuidedBreathing || showTherapyPlan
@@ -59,22 +60,25 @@ struct HomeDashboardView: View {
         }
     }
 
-    @ViewBuilder
     private var tabContent: some View {
-        switch selectedTab {
-        case .practice:
+        TabView(selection: $selectedTab) {
             PracticeDashboardView(
                 showGuidedBreathing: $showGuidedBreathing,
                 showTherapyPlan: $showTherapyPlan,
                 showAISession: $showAISession
             )
-        case .exercise:
+            .tag(HomeTab.practice)
+
             PracticeExercisesView()
-        case .insights:
+                .tag(HomeTab.exercise)
+
             ProgressInsightsView()
-        case .library:
+                .tag(HomeTab.insights)
+
             TechniqueLibraryView()
+                .tag(HomeTab.library)
         }
+        .tabViewStyle(.page(indexDisplayMode: .never))
     }
 
     // MARK: - Bottom Tab Bar
@@ -139,18 +143,27 @@ struct HomeDashboardView: View {
         let isSelected = selectedTab == tab
 
         return Button {
-            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+            withAnimation(.spring(response: 0.38, dampingFraction: 0.76)) {
                 selectedTab = tab
             }
         } label: {
             VStack(spacing: 4) {
                 Image(systemName: isSelected ? filledIcon : icon)
-                    .font(.system(size: 24, weight: isSelected ? .semibold : .regular))
+                    .font(.system(size: 20, weight: isSelected ? .semibold : .regular))
 
                 Text(title)
-                    .font(.system(size: 11, weight: isSelected ? .bold : .medium))
+                    .font(.system(size: 10, weight: isSelected ? .bold : .medium))
             }
             .foregroundStyle(isSelected ? AppColors.primary : AppColors.onSurfaceVariant)
+            .padding(.vertical, 8)
+            .padding(.horizontal, 14)
+            .background {
+                if isSelected {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(AppColors.primary.opacity(0.08))
+                        .matchedGeometryEffect(id: "activeTabIndicator", in: tabNamespace)
+                }
+            }
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(TabBarPressStyle())
