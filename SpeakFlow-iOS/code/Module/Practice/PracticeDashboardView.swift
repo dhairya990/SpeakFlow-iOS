@@ -8,7 +8,9 @@
 import SwiftUI
 
 struct PracticeDashboardView: View {
-    @State private var practiceProgress: CGFloat = 0.0 // starts at 0% and animate to show growth
+    @Binding var showGuidedBreathing: Bool
+
+    @State private var practiceProgress: CGFloat = 0.0
     @State private var pulseScale: CGFloat = 0.9
     @State private var pulseOpacity: Double = 0.8
 
@@ -22,7 +24,6 @@ struct PracticeDashboardView: View {
                 quickActionsSection
                 insightSection
 
-                // Extra space at bottom so scroll content clear the floating tab bar
                 Color.clear.frame(height: 100)
             }
             .padding(.horizontal, 20)
@@ -126,10 +127,14 @@ struct PracticeDashboardView: View {
             // Last Session Details
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("LAST SESSION")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(AppColors.onSurfaceVariant.opacity(0.8))
-                        .tracking(0.5)
+                    if #available(iOS 16.0, *) {
+                        Text("LAST SESSION")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(AppColors.onSurfaceVariant.opacity(0.8))
+                            .tracking(0.5)
+                    } else {
+                        // Fallback on earlier versions
+                    }
 
                     Text("12m 40s")
                         .font(.system(size: 17, weight: .bold))
@@ -142,10 +147,14 @@ struct PracticeDashboardView: View {
                     .frame(width: 1, height: 32)
 
                 VStack(alignment: .trailing, spacing: 4) {
-                    Text("STABILITY")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(AppColors.onSurfaceVariant.opacity(0.8))
-                        .tracking(0.5)
+                    if #available(iOS 16.0, *) {
+                        Text("STABILITY")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(AppColors.onSurfaceVariant.opacity(0.8))
+                            .tracking(0.5)
+                    } else {
+                        // Fallback on earlier versions
+                    }
 
                     Text("+4.2%")
                         .font(.system(size: 17, weight: .bold))
@@ -237,49 +246,56 @@ struct PracticeDashboardView: View {
             }
 
             // Calm Breathing Widget
-            VStack(spacing: 8) {
-                ZStack {
-                    // Animated Ring
-                    Circle()
-                        .fill(AppColors.tertiary.opacity(0.12))
-                        .frame(width: 76, height: 76)
-                        .scaleEffect(pulseScale)
-                        .opacity(pulseOpacity)
-                        .onAppear {
-                            withAnimation(
-                                .easeInOut(duration: 2.0)
-                                .repeatForever(autoreverses: true)
-                            ) {
-                                pulseScale = 1.25
-                                pulseOpacity = 0.15
+            Button {
+                withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
+                    showGuidedBreathing = true
+                }
+            } label: {
+                VStack(spacing: 8) {
+                    ZStack {
+                        // Animated Ring
+                        Circle()
+                            .fill(AppColors.tertiary.opacity(0.12))
+                            .frame(width: 76, height: 76)
+                            .scaleEffect(pulseScale)
+                            .opacity(pulseOpacity)
+                            .onAppear {
+                                withAnimation(
+                                    .easeInOut(duration: 2.0)
+                                    .repeatForever(autoreverses: true)
+                                ) {
+                                    pulseScale = 1.25
+                                    pulseOpacity = 0.15
+                                }
                             }
+
+                        VStack(spacing: 2) {
+                            Image(systemName: "wind")
+                                .font(.system(size: 24))
+                                .foregroundStyle(AppColors.tertiary)
+
+                            Text("Breathe")
+                                .font(.system(size: 13, weight: .bold))
+                                .foregroundStyle(AppColors.onSurface)
+
+                            Text("Slow Pulse")
+                                .font(.system(size: 10, weight: .bold))
+                                .foregroundStyle(AppColors.tertiary)
                         }
-
-                    VStack(spacing: 2) {
-                        Image(systemName: "wind")
-                            .font(.system(size: 24))
-                            .foregroundStyle(AppColors.tertiary)
-
-                        Text("Breathe")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(AppColors.onSurface)
-
-                        Text("Slow Pulse")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(AppColors.tertiary)
                     }
                 }
+                .frame(maxWidth: .infinity, minHeight: 150)
+                .background {
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .fill(AppColors.surfaceContainerLow)
+                        .shadow(color: .black.opacity(0.02), radius: 8, y: 4)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                                .stroke(AppColors.outlineVariant.opacity(0.4), lineWidth: 0.5)
+                        )
+                }
             }
-            .frame(maxWidth: .infinity, minHeight: 150)
-            .background {
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(AppColors.surfaceContainerLow)
-                    .shadow(color: .black.opacity(0.02), radius: 8, y: 4)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 24, style: .continuous)
-                            .stroke(AppColors.outlineVariant.opacity(0.4), lineWidth: 0.5)
-                    )
-            }
+            .buttonStyle(PracticePressStyle())
         }
     }
 
@@ -454,6 +470,6 @@ private struct PracticePressStyle: ButtonStyle {
 #Preview {
     ZStack {
         AppColors.pageBackground.ignoresSafeArea()
-        PracticeDashboardView()
+        PracticeDashboardView(showGuidedBreathing: .constant(false))
     }
 }

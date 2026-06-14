@@ -13,38 +13,46 @@ struct ProfileSettingsView: View {
     @State private var darkModeEnabled: Bool = false
     
     var body: some View {
-        ZStack(alignment: .top) {
-            // Screen Background
-            AppColors.pageBackground
-                .ignoresSafeArea()
-            
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 24) {
-                    profileHeroSection
-                    
-                    therapyGoalsSection
-                    
-                    speechSettingsSection
-                    
-                    appearanceSettingsSection
-                    
-                    signOutButton
-                    
-                    // Version info
-                    Text("Version 2.4.0 (Build 452)")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(AppColors.outlineVariant)
-                        .textCase(.uppercase)
-                        .tracking(1.0)
-                        .padding(.top, 16)
-                    
-                    // Extra space at bottom to clear the floating bottom tab bar
-                    Color.clear.frame(height: 120)
+        if #available(iOS 16.0, *) {
+            ZStack(alignment: .top) {
+                // Screen Background
+                AppColors.pageBackground
+                    .ignoresSafeArea()
+                
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(spacing: 24) {
+                        profileHeroSection
+                        
+                        therapyGoalsSection
+                        
+                        speechSettingsSection
+                        
+                        appearanceSettingsSection
+                        
+                        signOutButton
+                        
+                        // Version info
+                        if #available(iOS 16.0, *) {
+                            Text("Version 2.4.0 (Build 452)")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(AppColors.outlineVariant)
+                                .textCase(.uppercase)
+                                .tracking(1.0)
+                                .padding(.top, 16)
+                        } else {
+                            // Fallback on earlier versions
+                        }
+                        
+                        // Extra space at bottom to clear the floating bottom tab bar
+                        Color.clear.frame(height: 120)
+                    }
+                    .padding(.horizontal, 20)
                 }
-                .padding(.horizontal, 20)
             }
+            .toolbarBackground(.hidden, for: .navigationBar)
+        } else {
+            // Fallback on earlier versions
         }
-        .toolbarBackground(.hidden, for: .navigationBar)
     }
     
     // MARK: - Profile Hero
@@ -101,10 +109,14 @@ struct ProfileSettingsView: View {
     
     private var therapyGoalsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("THERAPY GOALS")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(AppColors.onSurfaceVariant)
-                .tracking(1.0)
+            if #available(iOS 16.0, *) {
+                Text("THERAPY GOALS")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(AppColors.onSurfaceVariant)
+                    .tracking(1.0)
+            } else {
+                // Fallback on earlier versions
+            }
             
             HStack(spacing: 12) {
                 // Goal 1
