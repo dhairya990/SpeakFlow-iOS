@@ -9,6 +9,7 @@ import SwiftUI
 
 struct PracticeDashboardView: View {
     @Binding var showGuidedBreathing: Bool
+    @Binding var showTherapyPlan: Bool
 
     @State private var practiceProgress: CGFloat = 0.0
     @State private var pulseScale: CGFloat = 0.9
@@ -190,60 +191,66 @@ struct PracticeDashboardView: View {
     private var bentoGridSection: some View {
         HStack(spacing: 16) {
             // Daily Goal Tracker
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 8) {
-                    Image(systemName: "chart.bar.fill")
-                        .font(.system(size: 16))
-                        .foregroundStyle(AppColors.primary)
-
-                    Text("Daily Goal")
-                        .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(AppColors.onSurface)
+            Button {
+                withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
+                    showTherapyPlan = true
                 }
+            } label: {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "chart.bar.fill")
+                            .font(.system(size: 16))
+                            .foregroundStyle(AppColors.primary)
 
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .bottom, spacing: 2) {
-                        Text("18")
-                            .font(.system(size: 22, weight: .bold))
-                        Text("/25 mins")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(AppColors.onSurfaceVariant)
-                            .padding(.bottom, 2)
+                        Text("Daily Goal")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(AppColors.onSurface)
                     }
 
-                    // Progress Bar
-                    GeometryReader { geometry in
-                        ZStack(alignment: .leading) {
-                            Capsule()
-                                .fill(AppColors.surfaceContainerHigh)
-                                .frame(height: 8)
-                            
-                            Capsule()
-                                .fill(AppColors.primary)
-                                .frame(width: geometry.size.width * 0.72, height: 8) // 72% filled
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(alignment: .bottom, spacing: 2) {
+                            Text("18")
+                                .font(.system(size: 22, weight: .bold))
+                            Text("/25 mins")
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(AppColors.onSurfaceVariant)
+                                .padding(.bottom, 2)
                         }
-                    }
-                    .frame(height: 8)
-                }
-                .padding(.top, 4)
 
-                Text("7 mins remaining to keep your 12-day streak!")
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(AppColors.onSurfaceVariant)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
+                        GeometryReader { geometry in
+                            ZStack(alignment: .leading) {
+                                Capsule()
+                                    .fill(AppColors.surfaceContainerHigh)
+                                    .frame(height: 8)
+
+                                Capsule()
+                                    .fill(AppColors.primary)
+                                    .frame(width: geometry.size.width * 0.72, height: 8)
+                            }
+                        }
+                        .frame(height: 8)
+                    }
+                    .padding(.top, 4)
+
+                    Text("7 mins remaining to keep your 12-day streak!")
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(AppColors.onSurfaceVariant)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(20)
+                .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
+                .background {
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .fill(AppColors.surfaceContainerLow)
+                        .shadow(color: .black.opacity(0.02), radius: 8, y: 4)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                                .stroke(AppColors.outlineVariant.opacity(0.4), lineWidth: 0.5)
+                        )
+                }
             }
-            .padding(20)
-            .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
-            .background {
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(AppColors.surfaceContainerLow)
-                    .shadow(color: .black.opacity(0.02), radius: 8, y: 4)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 24, style: .continuous)
-                            .stroke(AppColors.outlineVariant.opacity(0.4), lineWidth: 0.5)
-                    )
-            }
+            .buttonStyle(PracticePressStyle())
 
             // Calm Breathing Widget
             Button {
@@ -470,6 +477,6 @@ private struct PracticePressStyle: ButtonStyle {
 #Preview {
     ZStack {
         AppColors.pageBackground.ignoresSafeArea()
-        PracticeDashboardView(showGuidedBreathing: .constant(false))
+        PracticeDashboardView(showGuidedBreathing: .constant(false), showTherapyPlan: .constant(false))
     }
 }

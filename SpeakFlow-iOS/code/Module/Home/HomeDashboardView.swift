@@ -17,6 +17,11 @@ enum HomeTab: String, CaseIterable {
 struct HomeDashboardView: View {
     @State private var selectedTab: HomeTab = .practice
     @State private var showGuidedBreathing = false
+    @State private var showTherapyPlan = false
+
+    private var isOverlayPresented: Bool {
+        showGuidedBreathing || showTherapyPlan
+    }
 
     var body: some View {
         if #available(iOS 16.0, *) {
@@ -28,7 +33,10 @@ struct HomeDashboardView: View {
                     Group {
                         switch selectedTab {
                         case .practice:
-                            PracticeDashboardView(showGuidedBreathing: $showGuidedBreathing)
+                            PracticeDashboardView(
+                                showGuidedBreathing: $showGuidedBreathing,
+                                showTherapyPlan: $showTherapyPlan
+                            )
                         case .exercise:
                             PracticeExercisesView()
                         case .insights:
@@ -38,12 +46,18 @@ struct HomeDashboardView: View {
                         }
                     }
 
-                    if !showGuidedBreathing {
+                    if !isOverlayPresented {
                         customBottomTabBar
                     }
 
                     if showGuidedBreathing {
                         GuidedBreathingOverlay(isPresented: $showGuidedBreathing)
+                            .zIndex(10)
+                            .transition(.opacity)
+                    }
+
+                    if showTherapyPlan {
+                        TherapyPlanOverlay(isPresented: $showTherapyPlan)
                             .zIndex(10)
                             .transition(.opacity)
                     }
