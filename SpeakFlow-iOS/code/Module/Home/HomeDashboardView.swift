@@ -18,6 +18,7 @@ struct HomeDashboardView: View {
     @State private var selectedTab: HomeTab = .practice
     @State private var showGuidedBreathing = false
     @State private var showTherapyPlan = false
+    @State private var showAISession = false
 
     private var isOverlayPresented: Bool {
         showGuidedBreathing || showTherapyPlan
@@ -35,6 +36,9 @@ struct HomeDashboardView: View {
                             if !isOverlayPresented {
                                 customBottomTabBar
                             }
+                        }
+                        .fullScreenCover(isPresented: $showAISession) {
+                            AISessionFlowView()
                         }
 
                     if showGuidedBreathing {
@@ -61,7 +65,8 @@ struct HomeDashboardView: View {
         case .practice:
             PracticeDashboardView(
                 showGuidedBreathing: $showGuidedBreathing,
-                showTherapyPlan: $showTherapyPlan
+                showTherapyPlan: $showTherapyPlan,
+                showAISession: $showAISession
             )
         case .exercise:
             PracticeExercisesView()
@@ -153,9 +158,7 @@ struct HomeDashboardView: View {
 
     private var centerMicButton: some View {
         Button {
-            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-                selectedTab = .practice
-            }
+            showAISession = true
         } label: {
             Image(systemName: "mic.fill")
                 .font(.system(size: 28, weight: .semibold))

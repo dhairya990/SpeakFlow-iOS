@@ -10,6 +10,7 @@ import SwiftUI
 struct PracticeDashboardView: View {
     @Binding var showGuidedBreathing: Bool
     @Binding var showTherapyPlan: Bool
+    @Binding var showAISession: Bool
 
     @State private var practiceProgress: CGFloat = 0.0
     @State private var pulseScale: CGFloat = 0.9
@@ -318,7 +319,7 @@ struct PracticeDashboardView: View {
 
             // Primary CTA: Start AI Session Button
             Button {
-                // Start Session Action
+                showAISession = true
             } label: {
                 HStack(spacing: 16) {
                     ZStack {
@@ -477,6 +478,10 @@ private struct PracticePressStyle: ButtonStyle {
 #Preview {
     ZStack {
         AppColors.pageBackground.ignoresSafeArea()
-        PracticeDashboardView(showGuidedBreathing: .constant(false), showTherapyPlan: .constant(false))
+        PracticeDashboardView(
+            showGuidedBreathing: .constant(false),
+            showTherapyPlan: .constant(false),
+            showAISession: .constant(false)
+        )
     }
 }
