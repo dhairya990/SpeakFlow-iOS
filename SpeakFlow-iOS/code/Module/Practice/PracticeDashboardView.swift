@@ -11,6 +11,7 @@ struct PracticeDashboardView: View {
     @Binding var showGuidedBreathing: Bool
     @Binding var showTherapyPlan: Bool
     @Binding var showAISession: Bool
+    @State private var showGame = false
 
     @State private var practiceProgress: CGFloat = 0.0
     @State private var pulseScale: CGFloat = 0.9
@@ -37,6 +38,9 @@ struct PracticeDashboardView: View {
             withAnimation(.easeOut(duration: 1.2).delay(0.5)) {
                 practiceProgress = 0.45 // e.g. 45% progress
             }
+        }
+        .fullScreenCover(isPresented: $showGame) {
+            SpaceSpeechGameView()
         }
     }
 
@@ -377,7 +381,10 @@ struct PracticeDashboardView: View {
                 iconColor: AppColors.tertiary,
                 bgColor: AppColors.tertiaryContainer.opacity(0.2),
                 title: "Therapy Games",
-                subtitle: "Fun ways to practice speech"
+                subtitle: "Fun ways to practice speech",
+                action: {
+                    showGame = true
+                }
             )
         }
     }
@@ -387,10 +394,11 @@ struct PracticeDashboardView: View {
         iconColor: Color,
         bgColor: Color,
         title: String,
-        subtitle: String
+        subtitle: String,
+        action: @escaping () -> Void = {}
     ) -> some View {
         Button {
-            // Action
+            action()
         } label: {
             HStack(spacing: 16) {
                 ZStack {
