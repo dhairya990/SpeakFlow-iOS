@@ -8,13 +8,16 @@
 import SwiftUI
 
 struct LoginView: View {
-    let onLogin: () -> Void
+    let authService: AuthServicing
+    let onLogin: (AuthUser) -> Void
     let onCreateAccount: () -> Void
 
     @FocusState private var focusedField: AuthField?
     @State private var email = ""
     @State private var password = ""
     @State private var validationMessage: String?
+    @State private var infoMessage: String?
+    @State private var isSubmitting = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -66,17 +69,17 @@ struct LoginView: View {
 
                 HStack {
                     Spacer()
-                    Button("Forgot Password") {
-                        validationMessage = "Password recovery will be available when authentication is connected."
-                    }
+                    Button("Forgot Password", action: sendPasswordReset)
+                        .disabled(isSubmitting)
                     .font(.body)
                     .foregroundStyle(AppColors.primary)
                 }
 
                 AuthValidationMessage(message: validationMessage)
+                AuthValidationMessage(message: infoMessage, isError: false)
             }
 
-            AuthPrimaryButton(title: "Login", isFullWidth: true, action: submit)
+            AuthPrimaryButton(title: "Login", isFullWidth: true, isLoading: isSubmitting, action: submit)
 
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 8) {
@@ -109,6 +112,7 @@ struct LoginView: View {
     private var createAccountButton: some View {
         Button("Create Account") {
             validationMessage = nil
+            infoMessage = nil
             onCreateAccount()
         }
         .font(.body)
@@ -117,11 +121,45 @@ struct LoginView: View {
 
     private func submit() {
         focusedField = nil
+        infoMessage = nil
         if let message = AuthValidator.message(email: email, password: password) {
             validationMessage = message
             return
         }
         validationMessage = nil
-        onLogin()
+        isSubmitting = true
+        Task {
+            defer { isSubmitting = false }
+            do {
+                let user = try await authService.signIn(email: normalizedEmail, password: password)
+                onLogin(user)
+            } catch {
+                validationMessage = error.localizedDescription
+            }
+        }
+    }
+
+    private func sendPasswordReset() {
+        focusedField = nil
+        infoMessage = nil
+        guard AuthValidator.isValidEmail(normalizedEmail) else {
+            validationMessage = "Enter your email address above, then tap Forgot Password."
+            return
+        }
+        validationMessage = nil
+        isSubmitting = true
+        Task {
+            defer { isSubmitting = false }
+            do {
+                try await authService.sendPasswordReset(email: normalizedEmail)
+                infoMessage = "If an account exists for \(normalizedEmail), we've sent a password reset link."
+            } catch {
+                validationMessage = error.localizedDescription
+            }
+        }
+    }
+
+    private var normalizedEmail: String {
+        email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 }

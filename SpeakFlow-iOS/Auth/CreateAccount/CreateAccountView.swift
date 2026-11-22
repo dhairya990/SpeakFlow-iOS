@@ -10,13 +10,16 @@ import SwiftUI
 import UIKit
 
 struct CreateAccountView: View {
-    let onCreateAccount: (_ userName: String) -> Void
+    let authService: AuthServicing
+    let onCreateAccount: (AuthUser) -> Void
 
     @FocusState private var focusedField: AuthField?
     @State private var name = ""
     @State private var email = ""
     @State private var password = ""
     @State private var validationMessage: String?
+    @State private var infoMessage: String?
+    @State private var isSubmitting = false
     @State private var profileImage: UIImage?
     @State private var isShowingImageSourceDialog = false
     @State private var isShowingCamera = false
@@ -58,9 +61,10 @@ struct CreateAccountView: View {
                     }
     
                     AuthValidationMessage(message: validationMessage)
+                    AuthValidationMessage(message: infoMessage, isError: false)
                 }
 
-                AuthPrimaryButton(title: "Create Account", isFullWidth: false, action: submit)
+                AuthPrimaryButton(title: "Create Account", isFullWidth: false, isLoading: isSubmitting, action: submit)
                     .padding(.top, 16)
             }
             .padding(.horizontal, 24)
@@ -132,6 +136,22 @@ struct CreateAccountView: View {
             return
         }
         validationMessage = nil
-        onCreateAccount(name.trimmingCharacters(in: .whitespacesAndNewlines))
+        infoMessage = nil
+        isSubmitting = true
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let normalizedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        Task {
+            defer { isSubmitting = false }
+            do {
+                switch try await authService.signUp(name: trimmedName, email: normalizedEmail, password: password) {
+                case .signedIn(let user):
+                    onCreateAccount(user)
+                case .confirmationRequired(let email):
+                    infoMessage = "We've sent a confirmation link to \(email). Open it, then come back and log in."
+                }
+            } catch {
+                validationMessage = error.localizedDescription
+            }
+        }
     }
 }

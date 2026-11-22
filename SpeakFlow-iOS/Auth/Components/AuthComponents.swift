@@ -49,12 +49,13 @@ struct AuthEmailField: View {
 
 struct AuthValidationMessage: View {
     let message: String?
+    var isError = true
 
     var body: some View {
         if let message {
-            Label(message, systemImage: "exclamationmark.circle.fill")
+            Label(message, systemImage: isError ? "exclamationmark.circle.fill" : "checkmark.circle.fill")
                 .font(.footnote)
-                .foregroundStyle(AppColors.error)
+                .foregroundStyle(isError ? AppColors.error : AppColors.primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -64,19 +65,29 @@ struct AuthValidationMessage: View {
 struct AuthPrimaryButton: View {
     let title: LocalizedStringKey
     let isFullWidth: Bool
+    var isLoading = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Text(title)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 28)
-                .frame(maxWidth: isFullWidth ? .infinity : nil, minHeight: 56)
-                .background(AppColors.authButton, in: Capsule())
-                .contentShape(Capsule())
+            ZStack {
+                Text(title)
+                    .opacity(isLoading ? 0 : 1)
+                if isLoading {
+                    ProgressView()
+                        .tint(.white)
+                }
+            }
+            .font(.title3.weight(.semibold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 28)
+            .frame(maxWidth: isFullWidth ? .infinity : nil, minHeight: 56)
+            .background(AppColors.authButton.opacity(isLoading ? 0.8 : 1), in: Capsule())
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .disabled(isLoading)
+        .accessibilityValue(isLoading ? Text("Loading") : Text(""))
     }
 }
 

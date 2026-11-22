@@ -8,9 +8,13 @@
 import Foundation
 
 enum AuthValidator {
+    static func isValidEmail(_ email: String) -> Bool {
+        let parts = email.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "@")
+        return parts.count == 2 && !parts[0].isEmpty && parts[1].contains(".") && !parts[1].hasSuffix(".")
+    }
+
     static func message(email: String, password: String) -> String? {
-        let normalizedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard normalizedEmail.contains("@") && normalizedEmail.contains(".") else {
+        guard isValidEmail(email) else {
             return "Enter a valid email address."
         }
         guard password.count >= 8 else {
