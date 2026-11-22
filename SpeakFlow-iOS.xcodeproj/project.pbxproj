@@ -251,8 +251,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P3CGW976SZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SpeakFlow uses your camera so you can take a profile photo.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone to capture spoken words during the therapy game.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "We need speech recognition permission to match your spoken words to the falling targets.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -285,8 +287,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P3CGW976SZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SpeakFlow uses your camera so you can take a profile photo.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone to capture spoken words during the therapy game.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "We need speech recognition permission to match your spoken words to the falling targets.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

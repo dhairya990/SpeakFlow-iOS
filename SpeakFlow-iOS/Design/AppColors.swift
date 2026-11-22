@@ -99,6 +99,15 @@ enum AppColors {
 
     /// Technique Library screen background (#F2F4F7)
     static let libraryBackground = Color(hex: 0xF2F4F7)
+
+    static let authSurface = Color(hex: 0xE5E5FA)
+    static let authButton = Color(hex: 0x6F6FE6)
+    static let authFieldBorder = Color(hex: 0xC7C7CC)
+    static let authWave = LinearGradient(
+        colors: [Color(hex: 0x8C66FA), Color(hex: 0xB39DFF)],
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
+    )
 }
 
 // MARK: - Hex initializer

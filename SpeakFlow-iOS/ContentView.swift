@@ -8,21 +8,21 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var hasCompletedOnboarding = false
-    @State private var hasSubscribed = false
+    @State private var route: AppRoute = .authentication
 
     var body: some View {
-        if !hasCompletedOnboarding {
-            OnboardingView(onComplete: { hasCompletedOnboarding = true })
-        } else if !hasSubscribed {
-            PremiumSubscriptionView(
-                onClose: { hasSubscribed = true },
-                onSubscribe: { _ in hasSubscribed = true }
-            )
-        } else {
+        switch route {
+        case .authentication:
+            AuthenticationView(onAuthenticated: { route = .home })
+        case .home:
             HomeDashboardView()
         }
     }
+}
+
+private enum AppRoute {
+    case authentication
+    case home
 }
 
 #Preview {
