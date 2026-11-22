@@ -105,6 +105,14 @@ enum AppColors {
     static let authFieldBorder = Color(hex: 0xC7C7CC)
     static let assessmentBackground = Color(hex: 0xE5E5FC)
     static let assessmentButton = Color(hex: 0xF8F9FD)
+    static let homeLavender = Color(hex: 0xE5E5FC)
+    static let homePeach = Color(hex: 0xF9DDC1)
+    static let exerciseCard = Color(hex: 0xF8F9FD)
+    static let homeBackground = LinearGradient(
+        colors: [Color(hex: 0xF9DDC1), Color(hex: 0xF2F2F7), Color.white],
+        startPoint: .top,
+        endPoint: .bottom
+    )
     static let authWave = LinearGradient(
         colors: [Color(hex: 0x8C66FA), Color(hex: 0xB39DFF)],
         startPoint: .topLeading,

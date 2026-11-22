@@ -194,121 +194,110 @@ struct PracticeDashboardView: View {
     // MARK: - Bento Grid Section
 
     private var bentoGridSection: some View {
-        HStack(spacing: 16) {
-            // Daily Goal Tracker
-            Button {
-                withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
-                    showTherapyPlan = true
-                }
-            } label: {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "chart.bar.fill")
-                            .font(.system(size: 16))
-                            .foregroundStyle(AppColors.primary)
-
-                        Text("Daily Goal")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(AppColors.onSurface)
-                    }
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack(alignment: .bottom, spacing: 2) {
-                            Text("18")
-                                .font(.system(size: 22, weight: .bold))
-                            Text("/25 mins")
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(AppColors.onSurfaceVariant)
-                                .padding(.bottom, 2)
-                        }
-
-                        GeometryReader { geometry in
-                            ZStack(alignment: .leading) {
-                                Capsule()
-                                    .fill(AppColors.surfaceContainerHigh)
-                                    .frame(height: 8)
-
-                                Capsule()
-                                    .fill(AppColors.primary)
-                                    .frame(width: geometry.size.width * 0.72, height: 8)
-                            }
-                        }
-                        .frame(height: 8)
-                    }
-                    .padding(.top, 4)
-
-                    Text("7 mins remaining to keep your 12-day streak!")
-                        .font(.system(size: 10, weight: .medium))
-                        .foregroundStyle(AppColors.onSurfaceVariant)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(20)
-                .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
-                .background {
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .fill(AppColors.surfaceContainerLow)
-                        .shadow(color: .black.opacity(0.02), radius: 8, y: 4)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                                .stroke(AppColors.outlineVariant.opacity(0.4), lineWidth: 0.5)
-                        )
-                }
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 16) {
+                dailyGoalCard
+                breathingCard
             }
-            .buttonStyle(PracticePressStyle())
 
-            // Calm Breathing Widget
-            Button {
-                withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
-                    showGuidedBreathing = true
-                }
-            } label: {
-                VStack(spacing: 8) {
-                    ZStack {
-                        // Animated Ring
-                        Circle()
-                            .fill(AppColors.tertiary.opacity(0.12))
-                            .frame(width: 76, height: 76)
-                            .scaleEffect(pulseScale)
-                            .opacity(pulseOpacity)
-                            .onAppear {
-                                withAnimation(
-                                    .easeInOut(duration: 2.0)
-                                    .repeatForever(autoreverses: true)
-                                ) {
-                                    pulseScale = 1.25
-                                    pulseOpacity = 0.15
-                                }
-                            }
-
-                        VStack(spacing: 2) {
-                            Image(systemName: "wind")
-                                .font(.system(size: 24))
-                                .foregroundStyle(AppColors.tertiary)
-
-                            Text("Breathe")
-                                .font(.system(size: 13, weight: .bold))
-                                .foregroundStyle(AppColors.onSurface)
-
-                            Text("Slow Pulse")
-                                .font(.system(size: 10, weight: .bold))
-                                .foregroundStyle(AppColors.tertiary)
-                        }
-                    }
-                }
-                .frame(maxWidth: .infinity, minHeight: 150)
-                .background {
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .fill(AppColors.surfaceContainerLow)
-                        .shadow(color: .black.opacity(0.02), radius: 8, y: 4)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                                .stroke(AppColors.outlineVariant.opacity(0.4), lineWidth: 0.5)
-                        )
-                }
+            VStack(spacing: 16) {
+                dailyGoalCard
+                breathingCard
             }
-            .buttonStyle(PracticePressStyle())
         }
+    }
+
+    private var dailyGoalCard: some View {
+        Button {
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
+                showTherapyPlan = true
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 12) {
+                Label("Daily Goal", systemImage: "chart.bar.fill")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(AppColors.primary)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .bottom, spacing: 2) {
+                        Text("18")
+                            .font(.title3.bold())
+                        Text("/25 mins")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(AppColors.onSurfaceVariant)
+                            .padding(.bottom, 2)
+                    }
+
+                    GeometryReader { geometry in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(AppColors.surfaceContainerHigh)
+                            Capsule()
+                                .fill(AppColors.primary)
+                                .frame(width: geometry.size.width * 0.72)
+                        }
+                    }
+                    .frame(height: 8)
+                }
+
+                Text("7 mins remaining to keep your 12-day streak!")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(AppColors.onSurfaceVariant)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
+            .background(cardBackground)
+        }
+        .buttonStyle(PracticePressStyle())
+    }
+
+    private var breathingCard: some View {
+        Button {
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
+                showGuidedBreathing = true
+            }
+        } label: {
+            VStack(spacing: 8) {
+                ZStack {
+                    Circle()
+                        .fill(AppColors.tertiary.opacity(0.12))
+                        .frame(width: 76, height: 76)
+                        .scaleEffect(pulseScale)
+                        .opacity(pulseOpacity)
+                        .onAppear {
+                            withAnimation(.easeInOut(duration: 2.0).repeatForever(autoreverses: true)) {
+                                pulseScale = 1.25
+                                pulseOpacity = 0.15
+                            }
+                        }
+
+                    VStack(spacing: 2) {
+                        Image(systemName: "wind")
+                            .font(.title3)
+                            .foregroundStyle(AppColors.tertiary)
+                        Text("Breathe")
+                            .font(.subheadline.bold())
+                            .foregroundStyle(AppColors.onSurface)
+                        Text("Slow Pulse")
+                            .font(.caption.bold())
+                            .foregroundStyle(AppColors.tertiary)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 150)
+            .background(cardBackground)
+        }
+        .buttonStyle(PracticePressStyle())
+    }
+
+    private var cardBackground: some View {
+        RoundedRectangle(cornerRadius: 24, style: .continuous)
+            .fill(AppColors.surfaceContainerLow)
+            .shadow(color: .black.opacity(0.02), radius: 8, y: 4)
+            .overlay(
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .stroke(AppColors.outlineVariant.opacity(0.4), lineWidth: 0.5)
+            )
     }
 
     // MARK: - Quick Actions Section
@@ -483,7 +472,7 @@ private struct PracticePressStyle: ButtonStyle {
     }
 }
 
-#Preview {
+#Preview("Compact iPhone") {
     ZStack {
         AppColors.pageBackground.ignoresSafeArea()
         PracticeDashboardView(
@@ -492,4 +481,29 @@ private struct PracticePressStyle: ButtonStyle {
             showAISession: .constant(false)
         )
     }
+    .previewDevice("iPhone SE (3rd generation)")
+}
+
+#Preview("Accessibility") {
+    ZStack {
+        AppColors.pageBackground.ignoresSafeArea()
+        PracticeDashboardView(
+            showGuidedBreathing: .constant(false),
+            showTherapyPlan: .constant(false),
+            showAISession: .constant(false)
+        )
+    }
+    .environment(\.dynamicTypeSize, .accessibility3)
+}
+
+#Preview("iPad") {
+    ZStack {
+        AppColors.pageBackground.ignoresSafeArea()
+        PracticeDashboardView(
+            showGuidedBreathing: .constant(false),
+            showTherapyPlan: .constant(false),
+            showAISession: .constant(false)
+        )
+    }
+    .previewDevice("iPad Pro (13-inch) (M4)")
 }

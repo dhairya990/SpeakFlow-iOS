@@ -8,18 +8,18 @@
 import SwiftUI
 
 struct AuthenticationView: View {
-    let onAuthenticated: () -> Void
+    let onAuthenticated: (_ userName: String?) -> Void
 
     @State private var isShowingCreateAccount = false
 
     var body: some View {
         NavigationStack {
             LoginView(
-                onLogin: onAuthenticated,
+                onLogin: { onAuthenticated(nil) },
                 onCreateAccount: { isShowingCreateAccount = true }
             )
             .navigationDestination(isPresented: $isShowingCreateAccount) {
-                CreateAccountView(onCreateAccount: onAuthenticated)
+                CreateAccountView(onCreateAccount: { name in onAuthenticated(name) })
             }
         }
         .tint(AppColors.primary)

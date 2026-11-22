@@ -9,15 +9,19 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var route: AppRoute = .authentication
+    @State private var userName: String?
 
     var body: some View {
         switch route {
         case .authentication:
-            AuthenticationView(onAuthenticated: { route = .assessment })
+            AuthenticationView(onAuthenticated: { name in
+                userName = name
+                route = .assessment
+            })
         case .assessment:
             AssessmentOnboardingView(onComplete: { _ in route = .home })
         case .home:
-            HomeDashboardView()
+            MainTabView(userName: userName)
         }
     }
 }

@@ -10,7 +10,7 @@ import SwiftUI
 import UIKit
 
 struct CreateAccountView: View {
-    let onCreateAccount: () -> Void
+    let onCreateAccount: (_ userName: String) -> Void
 
     @FocusState private var focusedField: AuthField?
     @State private var name = ""
@@ -132,6 +132,6 @@ struct CreateAccountView: View {
             return
         }
         validationMessage = nil
-        onCreateAccount()
+        onCreateAccount(name.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 }
