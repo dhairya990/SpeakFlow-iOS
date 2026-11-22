@@ -13,7 +13,9 @@ struct ContentView: View {
     var body: some View {
         switch route {
         case .authentication:
-            AuthenticationView(onAuthenticated: { route = .home })
+            AuthenticationView(onAuthenticated: { route = .assessment })
+        case .assessment:
+            AssessmentOnboardingView(onComplete: { _ in route = .home })
         case .home:
             HomeDashboardView()
         }
@@ -22,6 +24,7 @@ struct ContentView: View {
 
 private enum AppRoute {
     case authentication
+    case assessment
     case home
 }
 

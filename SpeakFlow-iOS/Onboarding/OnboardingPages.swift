@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-// MARK: - AI Coaching
 
 struct OnboardingAICoachingPage: View {
     var onNext: () -> Void
