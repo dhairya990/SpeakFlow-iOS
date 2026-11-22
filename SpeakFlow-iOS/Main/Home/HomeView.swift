@@ -11,10 +11,10 @@ struct HomeView: View {
     let userName: String?
     let onStartDailyExercise: () -> Void
     let onBreathing: () -> Void
+    let onAISession: () -> Void
 
     @State private var path: [HomeDestination] = []
     @State private var isShowingGame = false
-    @State private var isShowingQuickTest = false
 
     private let featureColumns = [GridItem(.adaptive(minimum: 150), spacing: 15)]
 
@@ -62,9 +62,6 @@ struct HomeView: View {
             .fullScreenCover(isPresented: $isShowingGame) {
                 SpaceSpeechGameView()
             }
-            .fullScreenCover(isPresented: $isShowingQuickTest) {
-                AISessionFlowView()
-            }
         }
     }
 
@@ -77,7 +74,7 @@ struct HomeView: View {
         case .breathing:
             onBreathing()
         case .quickTest:
-            isShowingQuickTest = true
+            onAISession()
         }
     }
 }

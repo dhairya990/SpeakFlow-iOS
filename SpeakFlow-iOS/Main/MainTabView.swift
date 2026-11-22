@@ -19,12 +19,19 @@ struct MainTabView: View {
                 HomeView(
                     userName: userName,
                     onStartDailyExercise: { selectedTab = .dailyExercise },
-                    onBreathing: { withAnimation { isShowingBreathing = true } }
+                    onBreathing: { withAnimation { isShowingBreathing = true } },
+                    onAISession: { selectedTab = .aiSession }
                 )
                 .tabItem {
                     Label("Home", systemImage: selectedTab == .home ? "house.fill" : "house")
                 }
                 .tag(MainTab.home)
+
+                QuickTestView()
+                    .tabItem {
+                        Label("AI Session", systemImage: "mic.fill")
+                    }
+                    .tag(MainTab.aiSession)
 
                 DailyPracticeView()
                     .tabItem {
@@ -49,5 +56,6 @@ struct MainTabView: View {
 
 enum MainTab: Hashable {
     case home
+    case aiSession
     case dailyExercise
 }

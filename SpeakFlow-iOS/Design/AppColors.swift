@@ -113,6 +113,8 @@ enum AppColors {
         startPoint: .top,
         endPoint: .bottom
     )
+    static let quickTestPlay = Color(hex: 0x9192F2)
+    static let quickTestPredict = Color(hex: 0xFFAE1F)
     static let authWave = LinearGradient(
         colors: [Color(hex: 0x8C66FA), Color(hex: 0xB39DFF)],
         startPoint: .topLeading,
